@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Salary Calculator | HR Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+    <div class="container">
+        <header class="welcome-header">
+            <h2>Welcome FortuMars And Cognithorz Interns</h2>
+            <p>Salary & Incentive Calculation Portal</p>
+        </header>
+
+        <main class="calculator-card">
+            <section class="input-section">
+                <div class="form-group">
+                    <label for="internName">Intern Name</label>
+                    <input type="text" id="internName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="designation">Designation</label>
+                    <select id="designation" required>
+                        <option value="" disabled selected>Select Designation</option>
+                        <option value="Technical Intern">Technical Intern</option>
+                        <option value="Business Executive Intern">Business Executive Intern</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="monthSelection">Month Selection</label>
+                    <select id="monthSelection" required>
+                        <option value="" disabled selected>Select Month</option>
+                        <option value="1">Month 1</option>
+                        <option value="2">Month 2</option>
+                        <option value="3">Month 3</option>
+                        <option value="4">Month 4</option>
+                        <option value="5">Month 5</option>
+                        <option value="6">Month 6</option>
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="prevMonthRevenue">Pending Revenue (₹)</label>
+                        <input type="number" id="prevMonthRevenue" placeholder="0" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="currMonthRevenue">Curr Revenue (₹)</label>
+                        <input type="number" id="currMonthRevenue" placeholder="0" min="0" required>
+                    </div>
+                </div>
+
+                <button id="calculateBtn" class="primary-btn">Calculate Salary</button>
+                <div id="errorMessage" class="error-text"></div>
+            </section>
+
+            <section id="resultSection" class="result-section hidden">
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">INTERN NAME</span>
+                        <div id="resName" class="value">-</div>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">DESIGNATION</span>
+                        <div id="resDesignation" class="value">-</div>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">MONTH</span>
+                        <div id="resMonth" class="value">-</div>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">TOTAL GENERATED</span>
+                        <div id="resTotalGenerated" class="value">-</div>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">TARGET REVENUE</span>
+                        <div id="resRequired" class="value">-</div>
+                    </div>
+                </div>
+
+                <div class="calculation-box">
+                    <div class="calc-row">
+                        <span>Base Salary</span>
+                        <span id="resBaseSalary">₹0</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Incentive</span>
+                        <span id="resIncentive">₹0</span>
+                    </div>
+                    <div class="calc-total">
+                        <span>Total Payable</span>
+                        <span id="resFinalSalary">₹0</span>
+                    </div>
+                </div>
+
+                <div id="salaryStatus" class="status-badge"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 FortuMars & Cognithorz. Internal Use Only.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
